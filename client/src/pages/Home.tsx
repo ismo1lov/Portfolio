@@ -69,7 +69,7 @@ const workGalleryItems: GalleryItem[] = [
   },
   {
     common: "bonitokids",
-    url: "https://bonito.odilteam.uz/",
+    url: "https://bonito-kids.netlify.app/",
     photo: {
       url: "/projects-img/bonitokids.jpg",
       text: "bonitokids",
@@ -109,7 +109,7 @@ const workGalleryItems: GalleryItem[] = [
   },
   {
     common: "bonitokids",
-    url: "https://bonito.odilteam.uz/",
+    url: "https://bonito-kids.netlify.app/",
     photo: {
       url: "/projects-img/bonitokids.jpg",
       text: "bonitokids",
