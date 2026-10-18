@@ -99,7 +99,9 @@ export function DottedSurface({
     const material = new THREE.PointsMaterial({
       size,
       vertexColors,
-      color: vertexColors ? undefined : new THREE.Color(cr / 255, cg / 255, cb / 255),
+      ...(vertexColors
+        ? {}
+        : { color: new THREE.Color(cr / 255, cg / 255, cb / 255) }),
       transparent: true,
       opacity,
       sizeAttenuation,

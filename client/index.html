@@ -6,6 +6,8 @@
     <meta name="theme-color" content="#f2f0e9" />
     <meta name="description" content="&lt;ismo1lov/&gt; — fullstack developer portfolio sahifasi." />
     <link rel="icon" type="image/jpeg" href="/favicon.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <title>ismo1lov - Portfolio</title>
     <style>
       html,
@@ -24,6 +26,27 @@
         color: #f2f0e9;
         transform: translateY(0);
         will-change: transform;
+      }
+
+      #welcome-screen::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(900px circle at 82% 14%, rgba(184, 242, 48, .24), transparent 62%),
+          radial-gradient(1000px circle at 30% 88%, rgba(140, 174, 22, .16), transparent 64%),
+          radial-gradient(760px circle at 58% 55%, rgba(184, 242, 48, .1), transparent 62%);
+      }
+
+      #welcome-screen::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(184, 242, 48, .55), transparent);
       }
 
       .welcome-mark {
@@ -47,11 +70,11 @@
         position: relative;
         display: inline-block;
         font: 700 clamp(44px, 8vw, 96px)/.88 "Bricolage Grotesque", sans-serif;
-        letter-spacing: -.02em;
+        letter-spacing: .02em;
       }
 
       .welcome-word {
-        display: inline-block;
+        display: inline-flex;
         overflow: hidden;
         padding: .02em 0;
       }
@@ -208,16 +231,7 @@
         <span class="welcome-kicker">Portfolio</span>
         <span class="welcome-word-frame">
           <span class="welcome-ring-l" aria-hidden="true">&lt;</span>
-          <span class="welcome-word" aria-label="ismo1lov">
-            <span class="welcome-char">i</span>
-            <span class="welcome-char">s</span>
-            <span class="welcome-char">m</span>
-            <span class="welcome-char">o</span>
-            <span class="welcome-char">1</span>
-            <span class="welcome-char">l</span>
-            <span class="welcome-char">o</span>
-            <span class="welcome-char">v</span>
-          </span>
+          <span class="welcome-word" aria-label="ismo1lov"><span class="welcome-char">i</span><span class="welcome-char">s</span><span class="welcome-char">m</span><span class="welcome-char">o</span><span class="welcome-char">1</span><span class="welcome-char">l</span><span class="welcome-char">o</span><span class="welcome-char">v</span></span>
           <span class="welcome-ring-r" aria-hidden="true">&gt;</span>
         </span>
         <span class="welcome-line"></span>

@@ -168,7 +168,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
 
             return (
               <div
-                key={item.photo.url}
+                key={`${item.photo.url}-${i}`}
                 role="group"
                 aria-label={item.common}
                 className="circular-gallery-item absolute w-[240px] h-[270px]"

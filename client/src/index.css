@@ -182,11 +182,11 @@ button {
   position: relative;
   display: inline-block;
   font: 700 clamp(44px, 8vw, 96px)/.88 var(--display);
-  letter-spacing: -.02em;
+  letter-spacing: .02em;
 }
 
 .welcome-word {
-  display: inline-block;
+  display: inline-flex;
   overflow: hidden;
   padding: .02em 0;
 }
