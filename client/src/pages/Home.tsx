@@ -376,10 +376,10 @@ export default function Home() {
           <div className="hero-social" aria-label="Social media links">
             <span className="hero-social-line" aria-hidden="true" />
             <div className="hero-social-links">
-              <a href="https://github.com/ismo1lov" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={18} /></a>
-              <a href="https://www.linkedin.com/in/ismo1lov" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
-              <a href="https://www.instagram.com/ismo1lovabdulloh/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
-              <a href="https://t.me/AbdullohIsmoilov" target="_blank" rel="noreferrer" aria-label="Telegram"><Send size={18} /></a>
+              <a href="https://github.com/ismo1lov" target="_blank" rel="me noreferrer" aria-label="GitHub"><Github size={18} /></a>
+              <a href="https://www.linkedin.com/in/ismo1lov" target="_blank" rel="me noreferrer" aria-label="LinkedIn"><Linkedin size={18} /></a>
+              <a href="https://www.instagram.com/ismo1lovabdulloh/" target="_blank" rel="me noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
+              <a href="https://t.me/AbdullohIsmoilov" target="_blank" rel="me noreferrer" aria-label="Telegram"><Send size={18} /></a>
             </div>
             <span className="hero-social-line" aria-hidden="true" />
           </div>
@@ -403,7 +403,7 @@ export default function Home() {
               </div>
               <div className="about-image">
                 <div className="about-float">
-                  <img src="/about-image.png" alt="Abstract developer portrait" />
+                  <img src="/about-image.png" alt="A chicken wearing sunglasses — the playful mascot of ismo1lov’s portfolio" loading="lazy" decoding="async" />
                 </div>
                 <a className="about-corner about-corner-top" href="#contact" onClick={(event) => { event.preventDefault(); handleNav("contact"); }} aria-label="Contact"><span className="about-corner-label">Contact</span><ArrowRight size={16} /></a>
                 <a className="about-corner about-corner-bottom" href="/Ismoilov%20Abdulloh.pdf" target="_blank" rel="noreferrer" aria-label="Download CV"><span className="about-corner-label">Download CV</span><ArrowRight size={16} /></a>
@@ -435,7 +435,7 @@ export default function Home() {
             <div className="section-label">Selected work</div>
             <div className="work-header">
               <h2 className="work-title">A few things<br />I’ve made <em>recently.</em></h2>
-              <img className="work-illus" src="/work-ilus.svg" alt="Work illustration" />
+              <img className="work-illus" src="/work-ilus.svg" alt="Selected web projects by Abdulloh Ismoilov" loading="lazy" decoding="async" />
             </div>
           </div>
           <div className="work-gallery">
@@ -498,12 +498,12 @@ export default function Home() {
               </div>
               <div className="footer-right">
                 <div className="footer-socials" aria-label="Social media links">
-                  <a href="https://github.com/ismo1lov" target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20} /></a>
-                  <a href="https://t.me/AbdullohIsmoilov" target="_blank" rel="noreferrer" aria-label="Telegram"><Send size={20} /></a>
-                  <a href="https://www.linkedin.com/in/ismo1lov" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
-                  <a href="https://www.instagram.com/ismo1lovabdulloh/" target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={20} /></a>
-                  <a href="https://www.facebook.com/profile.php?id=61555173012563" target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={20} /></a>
-                  <a href="https://x.com/RaidMirzak83586" target="_blank" rel="noreferrer" aria-label="X"><Twitter size={20} /></a>
+                  <a href="https://github.com/ismo1lov" target="_blank" rel="me noreferrer" aria-label="GitHub"><Github size={20} /></a>
+                  <a href="https://t.me/AbdullohIsmoilov" target="_blank" rel="me noreferrer" aria-label="Telegram"><Send size={20} /></a>
+                  <a href="https://www.linkedin.com/in/ismo1lov" target="_blank" rel="me noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
+                  <a href="https://www.instagram.com/ismo1lovabdulloh/" target="_blank" rel="me noreferrer" aria-label="Instagram"><Instagram size={20} /></a>
+                  <a href="https://www.facebook.com/profile.php?id=61555173012563" target="_blank" rel="me noreferrer" aria-label="Facebook"><Facebook size={20} /></a>
+                  <a href="https://x.com/RaidMirzak83586" target="_blank" rel="me noreferrer" aria-label="X"><Twitter size={20} /></a>
                 </div>
                 <div className="footer-contact">
                   <a href="tel:+998977318666" aria-label="Call"><Phone size={15} /> tel: +998 97 731 86 66</a>

@@ -188,14 +188,16 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                 >
                     <img
                       src={item.photo.url}
-                      alt={item.photo.text}
+                      alt={`${item.photo.text} — web project preview`}
+                      loading="lazy"
+                      decoding="async"
                       draggable={false}
                       className="absolute inset-0 w-full h-full object-cover select-none"
                       style={{ objectPosition: item.photo.pos || "center" }}
                       onDragStart={(event) => event.preventDefault()}
                     />
                     <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent text-white">
-                      <h2 className="text-xl font-bold">{item.common}</h2>
+                      <h3 className="text-xl font-bold">{item.common}</h3>
                     </div>
                   </div>
                   {item.url ? (

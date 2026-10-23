@@ -1,0 +1,5 @@
+# https://ismo1lov.uz/robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://ismo1lov.uz/sitemap.xml
