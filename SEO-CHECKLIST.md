@@ -20,6 +20,10 @@ Bu fayl `ismo1lov` va `ismo1lov.uz` so‘rovlari bo‘yicha saytni Google’da t
 - [x] Hero, About va Footer’da ism-familiya va `ismo1lov` brendining ko‘rinadigan matni
 - [x] Ijtimoiy tarmoq profillari JSON-LD `sameAs` va `rel="me"` bilan bog‘landi
 - [x] Pastdagi rasmlarga `loading="lazy"` va `decoding="async"`
+- [x] Bing va Yandex uchun verification meta teglari uchun joy tayyorlandi
+- [x] IndexNow kaliti va `npm run indexnow` skripti qo‘shildi
+- [x] `title`, `h1` va birinchi ekranda `ismo1lov` brendi kuchaytirildi
+- [x] Favicon 48, 96 va 192 o‘lchamlarda qayta yig‘ildi
 
 ### Tekshirish
 
@@ -116,10 +120,74 @@ Abdulloh Ismoilov ismo1lov
 
 ---
 
-## 5. Bing va boshqa qidiruv tizimlari
+## 5. Brauzerlar va boshqa qidiruv tizimlari
 
-- **Bing Webmaster Tools**: <https://www.bing.com/webmasters> → Google Search Console’dan import qilish → sitemap yuborish.
-- **Yandex Webmaster**: ixtiyoriy, O‘zbekistonda Google asosiy qidiruv tizimi.
+Brauzer o‘zi qidiruv indeksini yaratmaydi. Chrome, Firefox, Safari, Edge yoki Opera — barchasi foydalanuvchi tanlagan qidiruv tizimining natijalarini ko‘rsatadi. Shuning uchun “hamma brauzerda ko‘rinish” degani aslida **Google, Bing va Yandex indekslarida bo‘lish** degani:
+
+| Brauzer | Odatiy qidiruv tizimi | Indeks manbai |
+| --- | --- | --- |
+| Chrome, Safari, Firefox (ko‘p hududlarda), Opera | Google | Google |
+| Edge | Bing | Bing |
+| Yandex Browser | Yandex | Yandex |
+| DuckDuckGo brauzeri | DuckDuckGo | Asosan Bing |
+| Brave | Brave Search | Brave’ning o‘z crawleri |
+
+Google Search Console allaqachon sozlangan. Endi Bing va Yandex’ni qo‘shish kerak. Brave uchun alohida yuborish formasi yo‘q — u sitemap va tashqi havolalar orqali o‘zi topadi.
+
+### 5.1 Bing Webmaster Tools (Edge, DuckDuckGo, Yahoo, Copilot)
+
+1. <https://www.bing.com/webmasters> ga kiring.
+2. Eng oson yo‘l: **Import from Google Search Console** → `ismo1lov.uz` ni tanlang. Shu bilan sayt avtomatik tasdiqlanadi va sitemap ham ko‘chiriladi.
+3. Qo‘lda qo‘shish variantida **Add site** → `https://ismo1lov.uz/` → verification usuli sifatida **Meta tag** ni tanlang.
+4. Bing bergan kodni `client/index.html` ichidagi quyidagi qatorga qo‘ying va izohdan chiqaring:
+   ```html
+   <meta name="msvalidate.01" content="YOUR_BING_CODE" />
+   ```
+5. Qayta deploy qiling va **Verify** tugmasini bosing.
+6. **Sitemaps** → `https://ismo1lov.uz/sitemap.xml` ni yuboring.
+7. **URL Submission** → `https://ismo1lov.uz/` ni yuboring.
+
+### 5.2 Yandex Webmaster
+
+1. <https://webmaster.yandex.com> ga kiring.
+2. **Add site** → `https://ismo1lov.uz/`.
+3. **Meta tag** usulini tanlang, kodni `client/index.html` dagi quyidagi qatorga qo‘ying va izohdan chiqaring:
+   ```html
+   <meta name="yandex-verification" content="YOUR_YANDEX_CODE" />
+   ```
+4. Deploy qilib, **Verify** qiling.
+5. **Indexing → Sitemaps** bo‘limida `https://ismo1lov.uz/sitemap.xml` ni yuboring.
+6. **Indexing → URL submission** orqali asosiy sahifani qo‘shing.
+
+### 5.3 IndexNow — Bing va Yandex’ga tezkor xabar
+
+IndexNow — yangi yoki o‘zgargan URL’larni bir vaqtning o‘zida Bing, Yandex, Seznam va Naver’ga yuboradigan protokol. Kalit fayl allaqachon qo‘shilgan:
+
+```text
+https://ismo1lov.uz/d149d57ad4c8033da66bfc6acb508fb3.txt
+```
+
+Deploydan keyin quyidagi buyruqni ishga tushiring:
+
+```bash
+npm run indexnow
+```
+
+Skript `client/public/sitemap.xml` dagi barcha URL’larni o‘qib, `https://api.indexnow.org/indexnow` ga yuboradi. Yangi sahifa qo‘shsangiz, avval sitemap’ga qo‘shing, keyin shu buyruqni qayta ishga tushiring.
+
+> Kalit fayl maxfiy emas — u ataylab ochiq bo‘ladi, shunda qidiruv tizimlari sayt egasini tekshira oladi.
+
+### 5.4 Tekshirish
+
+Bir necha kundan keyin qidiruv tizimlarida tekshiring:
+
+```text
+Google:  site:ismo1lov.uz
+Bing:    site:ismo1lov.uz
+Yandex:  site:ismo1lov.uz
+```
+
+Bing’da indekslash odatda 1–7 kun, Yandex’da biroz uzoqroq davom etishi mumkin. Brave va DuckDuckGo o‘z crawlerlari orqali asta-sekin qo‘shadi.
 
 ---
 
@@ -149,6 +217,35 @@ LinkedIn: https://www.linkedin.com/in/ismo1lov
 ```
 
 Spam yoki sotib olingan havolalardan foydalanmang — bu Google ko‘zi bilan saytga zarar yetkazishi mumkin.
+
+### 6.1 `ismo1lov` so‘rovi bo‘yicha chiqmasa
+
+Bu yangi domen uchun normal holat. `ismo1lov.uz` domen sifatida allaqachon indeksda, lekin `ismo1lov` alohida brend so‘rovi sifatida hali sayt bilan mustahkam bog‘lanmagan.
+
+Kodda qilindi:
+
+- `title` boshida `ismo1lov` turadi
+- Hero’dagi eyebrow: `Abdulloh Ismoilov · ismo1lov`
+- Hero intro va About matnida `ismo1lov` ishlatiladi
+- Statik `h1`: `Abdulloh Ismoilov (ismo1lov) — Full-Stack Developer`
+- JSON-LD ichida `alternateName` va `WebSite.alternateName` mavjud
+
+Qo‘shimcha qilish kerak:
+
+- GitHub, LinkedIn, Telegram, Instagram, X va Facebook bio’larida aynan `ismo1lov` va `https://ismo1lov.uz/` bo‘lsin.
+- Tashqi havolalarning anchor matni `ismo1lov` yoki `Abdulloh Ismoilov (ismo1lov)` bo‘lsin.
+- `ismo1lov` deb qidirganda Google uni `ismoilov` deb avtomatik tuzatishi mumkin. `"ismo1lov"` (qo‘shtirnoq bilan) va `ismo1lov portfolio` so‘rovlarini ham tekshiring.
+- Search Console → **URL Inspection** → `https://ismo1lov.uz/` → **Request indexing**.
+- 1–3 hafta kuting; yangi brend so‘rovi uchun bu normal.
+
+### 6.2 Favicon qidiruv natijasida ko‘rinmasa
+
+- `/favicon.ico`, `/favicon-48x48.png`, `/favicon-96x96.png` va `/icon-192.png` 200 status va `image/*` content type qaytarishi kerak.
+- Google favicon’ni alohida crawler bilan oladi; yangilanish bir necha kun yoki hafta olishi mumkin.
+- Favicon kvadrat va kamida 48×48 bo‘lishi kerak. Hozir 48, 96 va 192 o‘lchamlar tayyor.
+- `site.webmanifest` `application/manifest+json` MIME turida berilishi kerak — `netlify.toml` da sozlandi.
+- Favicon URL’lari `robots.txt` bilan bloklanmagan bo‘lsin.
+- O‘zgarishlardan keyin Search Console → **URL Inspection** orqali asosiy sahifani qayta indekslashga yuboring.
 
 ---
 

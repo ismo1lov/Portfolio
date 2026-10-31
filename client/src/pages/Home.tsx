@@ -367,10 +367,10 @@ export default function Home() {
           <DottedSurface size={8} opacity={0.8} sizeAttenuation vertexColors particleColor={particleColor} hidden={particleHidden} aria-hidden="true" />
           <div className="hero-art" aria-hidden="true" />
           <div className="page-frame hero-copy">
-            <div className="eyebrow">Fullstack developer</div>
+            <div className="eyebrow">Abdulloh Ismoilov · ismo1lov</div>
             <h1 className="hero-title" id="hero-title">Code that feels <em className="accent">alive.</em></h1>
             <div className="hero-bottom">
-              <p className="hero-intro">Full-stack developer engineering fast responsive frontend interfaces backed by robust logic.</p>
+              <p className="hero-intro">I’m Abdulloh Ismoilov (ismo1lov), a full-stack developer building fast, responsive interfaces backed by robust logic.</p>
             </div>
           </div>
           <div className="hero-social" aria-label="Social media links">
@@ -397,7 +397,7 @@ export default function Home() {
               <div className="about-content">
                 <h2 className="about-title">Hi, I’m Abdulloh<br />Ismoilov, a<br /><em>Full-Stack</em> dev.</h2>
                 <div className="about-body">
-                  <p>I specialize in building fast, responsive frontend interfaces and scalable backend solutions. My real-world experience at Odilsoft allows me to craft digital products that deliver real value.</p>
+                  <p>I’m Abdulloh Ismoilov, known online as <strong>ismo1lov</strong>. I specialize in building fast, responsive frontend interfaces and scalable backend solutions. My real-world experience at Odilsoft allows me to craft digital products that deliver real value.</p>
                   <p>Combining an Economics background with modern web technology, I bring strong analytical thinking and problem-solving to every project.</p>
                 </div>
               </div>
