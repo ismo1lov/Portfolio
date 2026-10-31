@@ -1,0 +1,91 @@
+diff --git a/client/src/index.css b/client/src/index.css
+index b59435f..a4e5214 100644
+--- a/client/src/index.css
++++ b/client/src/index.css
+@@ -54,14 +54,33 @@ button { font: inherit; }
+   place-items: center;
+   background: var(--ink);
+   color: var(--paper);
+-  transition: opacity .65s var(--ease-out), visibility .65s;
++  transform: translateY(0);
++  transition: transform .8s var(--ease-out), visibility 0s linear .8s;
++  will-change: transform;
++}
++.welcome-screen.is-entering {
++  animation: welcomeDrop .72s var(--ease-out) both;
++}
++.welcome-screen.is-exiting {
++  transform: translateY(-100%);
++}
++.welcome-screen.is-done {
++  visibility: hidden;
++  pointer-events: none;
++  transform: translateY(-100%);
+ }
+-.welcome-screen.is-done { opacity: 0; visibility: hidden; pointer-events: none; }
+ .welcome-mark { display: grid; gap: 18px; text-align: center; }
+ .welcome-kicker { font: 500 11px/1 var(--mono); letter-spacing: .22em; text-transform: uppercase; color: var(--acid); }
+-.welcome-word { font: 700 clamp(44px, 8vw, 96px)/.88 var(--display); letter-spacing: -.045em; word-spacing: .01em; }
++.welcome-loader { position: relative; display: grid; place-items: center; min-height: clamp(44px, 8vw, 96px); }
++.welcome-word { position: relative; z-index: 1; font: 700 clamp(44px, 8vw, 96px)/.88 var(--display); letter-spacing: -.045em; word-spacing: .01em; }
++.welcome-orbit { position: absolute; top: 50%; left: 50%; width: calc(100% + 88px); height: calc(100% + 38px); transform: translate(-50%, -50%); animation: welcomeOrbit 1.15s linear infinite; color: var(--acid); font: 500 clamp(24px, 4vw, 42px)/1 var(--display); }
++.welcome-orbit-left, .welcome-orbit-right { position: absolute; top: 50%; transform: translateY(-50%); }
++.welcome-orbit-left { left: 0; }
++.welcome-orbit-right { right: 0; }
+ .welcome-line { width: 160px; height: 2px; overflow: hidden; margin: 0 auto; background: rgba(242,240,233,.18); }
+ .welcome-line:after { content: ''; display: block; width: 100%; height: 100%; background: var(--acid); transform: translateX(-100%); animation: loadLine 1.15s var(--ease-out) .2s forwards; }
++@keyframes welcomeDrop { from { transform: translateY(-100%); } to { transform: translateY(0); } }
++@keyframes welcomeOrbit { to { transform: translate(-50%, -50%) rotate(360deg); } }
+ @keyframes loadLine { to { transform: translateX(0); } }
+ 
+ .nav-wrap { position: fixed; inset: 0 0 auto; z-index: 80; padding: 18px 0; }
+diff --git a/client/src/pages/Home.tsx b/client/src/pages/Home.tsx
+index 2f496dd..a34c318 100644
+--- a/client/src/pages/Home.tsx
++++ b/client/src/pages/Home.tsx
+@@ -73,13 +73,14 @@ function scrollToSection(id: string) {
+ }
+ 
+ export default function Home() {
+-  const [introDone, setIntroDone] = useState(false);
++  const [introPhase, setIntroPhase] = useState<"entering" | "exiting" | "done">("entering");
+   const [menuOpen, setMenuOpen] = useState(false);
+   const [activeSlide, setActiveSlide] = useState(0);
+   const [scrolled, setScrolled] = useState(false);
+ 
+   useEffect(() => {
+-    const introTimer = window.setTimeout(() => setIntroDone(true), 1450);
++    const introExitTimer = window.setTimeout(() => setIntroPhase("exiting"), 1700);
++    const introDoneTimer = window.setTimeout(() => setIntroPhase("done"), 2550);
+     const carouselTimer = window.setInterval(() => setActiveSlide((slide) => (slide + 1) % carouselSlides.length), 5200);
+     const revealObserver = new IntersectionObserver(
+       (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+@@ -105,7 +106,8 @@ export default function Home() {
+     };
+     window.addEventListener("scroll", onScroll, { passive: true });
+     return () => {
+-      window.clearTimeout(introTimer);
++      window.clearTimeout(introExitTimer);
++      window.clearTimeout(introDoneTimer);
+       window.clearInterval(carouselTimer);
+       revealObserver.disconnect();
+       window.removeEventListener("scroll", onScroll);
+@@ -119,10 +121,16 @@ export default function Home() {
+ 
+   return (
+     <div className="site-shell" id="top">
+-      <div className={`welcome-screen ${introDone ? "is-done" : ""}`} aria-hidden="true">
++      <div className={`welcome-screen is-${introPhase}`} aria-hidden="true">
+         <div className="welcome-mark">
+           <span className="welcome-kicker">Portfolio / 2024—2025</span>
+-          <span className="welcome-word">&lt;ismo1lov/&gt;</span>
++          <div className="welcome-loader">
++            <span className="welcome-orbit" aria-hidden="true">
++              <span className="welcome-orbit-left">&lt;</span>
++              <span className="welcome-orbit-right">&gt;</span>
++            </span>
++            <span className="welcome-word">&lt;ismo1lov/&gt;</span>
++          </div>
+           <span className="welcome-line" />
+         </div>
+       </div>
