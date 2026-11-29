@@ -1,0 +1,248 @@
+/* ============================================================
+   Optical glass material  ·  isolated namespace: .omg
+   ------------------------------------------------------------
+   Paint order
+   0 source      optional duplicated backdrop, genuinely warped by SVG
+   1 refraction  backdrop blur / saturate (live page backdrop)
+   2 tint        thin body color + vertical light falloff
+   3 specular    directional environment reflection
+   4 curve       corner-following specular arcs
+   5 rim         conic edge light (masked to a 1.5px contour)
+   6 bevel       inner top light / bottom shadow / outer contour
+   7 cast        depth shadow below the slab
+   8 grain       micro texture, kills gradient banding
+   ============================================================ */
+
+.omg {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  border-radius: var(--omg-radius, 26px);
+  -webkit-tap-highlight-color: transparent;
+  /* Promote once. We never animate the backdrop filter itself. */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+.omg:focus-visible {
+  outline: 2px solid rgba(184, 242, 48, 0.8);
+  outline-offset: 3px;
+}
+
+.omg__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 0 — SOURCE-BACKED REFRACTION
+   CSS cannot sample and displace the live page backdrop: Chromium ignores SVG
+   filter references inside backdrop-filter (verified in Edge 158). When you
+   CAN provide a copy of the backdrop (`refractionSource`), we warp that copy
+   with a real feDisplacementMap lens. Align it with `sourceStyle`. */
+.omg__source {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+  filter: var(--omg-filter);
+}
+
+.omg__source-inner {
+  position: absolute;
+  inset: 0;
+}
+
+/* 1 — REFRACTION / FROSTING
+   The live backdrop is blurred and saturated. This is deliberately a blur,
+   not a fake "refraction" claim — edge bending needs the source above. */
+.omg__refract {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--omg-blur, 9px))
+    saturate(var(--omg-saturate, 1.18)) brightness(var(--omg-brightness, 1.02));
+  backdrop-filter: blur(var(--omg-blur, 9px))
+    saturate(var(--omg-saturate, 1.18)) brightness(var(--omg-brightness, 1.02));
+}
+
+/* 2 — TINT */
+.omg__tint {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-color: var(--omg-tint, rgba(255, 255, 255, 0.08));
+  background-image: linear-gradient(
+    168deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 44%,
+    rgba(8, 12, 9, 0.06) 100%
+  );
+}
+
+/* 3 — ENVIRONMENT REFLECTION
+   Asymmetric on purpose: one dominant soft source top-left, a dimmer bounce
+   bottom-right and a long diagonal streak. Screen blend keeps colour behind
+   the slab alive instead of washing it out. */
+.omg__specular {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: var(--omg-sheen, 0.6);
+  background:
+    radial-gradient(
+      120% 85% at 16% -18%,
+      rgba(255, 255, 255, 0.62),
+      rgba(255, 255, 255, 0) 58%
+    ),
+    radial-gradient(
+      70% 55% at 88% 118%,
+      rgba(255, 255, 255, 0.24),
+      rgba(255, 255, 255, 0) 64%
+    ),
+    linear-gradient(
+      112deg,
+      rgba(255, 255, 255, 0) 32%,
+      rgba(255, 255, 255, 0.13) 46%,
+      rgba(255, 255, 255, 0) 61%
+    );
+}
+
+/* 4 — CURVED CORNER REFLECTION
+   Radial arcs sized to the corner curvature. Kept asymmetrical: the top-left
+   corner catches the key light, the bottom-right only a faint bounce. */
+.omg__curve {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: calc(var(--omg-sheen, 0.6) * 0.85);
+  background-repeat: no-repeat;
+  background-image:
+    radial-gradient(
+      closest-side at 0% 0%,
+      rgba(255, 255, 255, 0) 70%,
+      rgba(255, 255, 255, 0.55) 73.5%,
+      rgba(255, 255, 255, 0.08) 77%,
+      rgba(255, 255, 255, 0) 82%
+    ),
+    radial-gradient(
+      closest-side at 100% 100%,
+      rgba(255, 255, 255, 0) 76%,
+      rgba(255, 255, 255, 0.26) 79%,
+      rgba(255, 255, 255, 0.04) 82%,
+      rgba(255, 255, 255, 0) 87%
+    );
+  background-size:
+    168px 168px,
+    216px 216px;
+  background-position:
+    0 0,
+    100% 100%;
+}
+
+/* 5 — RIM
+   A conic gradient masked into a 2px ring. The angles create one hot
+   highlight, a cool shadowed flank and a secondary glint — light wrapping the
+   physical thickness of the edge rather than a uniform border. */
+.omg__rim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  padding: 2px;
+  pointer-events: none;
+  opacity: var(--omg-rim, 0.95);
+  background: conic-gradient(
+    from calc(var(--omg-light, 212deg) - 24deg),
+    rgba(255, 255, 255, 0) 0deg,
+    rgba(255, 255, 255, 1) 26deg,
+    rgba(255, 255, 255, 0.44) 62deg,
+    rgba(255, 255, 255, 0.07) 104deg,
+    rgba(12, 18, 12, 0.34) 146deg,
+    rgba(255, 255, 255, 0.11) 196deg,
+    rgba(255, 255, 255, 0.72) 248deg,
+    rgba(255, 255, 255, 0.22) 296deg,
+    rgba(255, 255, 255, 0) 360deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+/* 6 — BEVEL / THICKNESS
+   Inner top highlight + bottom shadow = a slab with thickness. The hairline
+   outer contour keeps the edge readable on light backgrounds. */
+.omg__bevel {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.65),
+    inset 1px 0 1px rgba(255, 255, 255, 0.2),
+    inset -1px 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 -1px 1px rgba(8, 12, 9, 0.26),
+    inset 0 -10px 22px -16px rgba(8, 12, 9, 0.38),
+    0 0 0 1px rgba(255, 255, 255, 0.16),
+    0 0 0 1px rgba(10, 16, 11, 0.07);
+}
+
+/* 7 — DEPTH */
+.omg__cast {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--omg-depth, 0.65);
+  box-shadow:
+    0 2px 4px rgba(6, 10, 7, 0.06),
+    0 18px 38px -14px rgba(6, 10, 7, 0.34),
+    0 42px 78px -32px rgba(6, 10, 7, 0.42);
+}
+
+/* 8 — GRAIN */
+.omg__grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--omg-grain, 0.05);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.omg__content {
+  position: relative;
+  z-index: 4;
+  border-radius: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .omg,
+  .omg * {
+    transition: none !important;
+  }
+}
