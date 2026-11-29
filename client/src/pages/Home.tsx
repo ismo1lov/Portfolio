@@ -494,7 +494,8 @@ export default function Home() {
                 <a className="footer-logo" href="#top" onClick={(event) => { event.preventDefault(); handleNav("top"); }}>
                   <span className="logo-mark"><i className="logo-sym">&lt;</i>ismo<i className="logo-one">1</i>lov<i className="logo-sym">&gt;</i></span>
                 </a>
-                <p className="footer-tagline">Fullstack developer crafting calm, deliberate digital products. Let’s build something good together.</p>
+                <p className="footer-tagline">Fullstack developer crafting calm, deliberate digital products. Let's build something good together.</p>
+                <p className="footer-idea">Have a good <span>idea?</span></p>
               </div>
               <div className="footer-right">
                 <div className="footer-socials" aria-label="Social media links">
@@ -507,7 +508,7 @@ export default function Home() {
                 </div>
                 <div className="footer-contact">
                   <a href="tel:+998977318666" aria-label="Call"><Phone size={15} /> tel: +998 97 731 86 66</a>
-                  <a href="mailto:mirzakarimovrasid@gmail.com" aria-label="Email"><Mail size={15} /> mirzakarimovrasid@gmail.com</a>
+                  <a href="mailto:ismo1lov.codes@gmail.com" aria-label="Email"><Mail size={15} /> ismo1lov.codes@gmail.com</a>
                 </div>
               </div>
             </div>

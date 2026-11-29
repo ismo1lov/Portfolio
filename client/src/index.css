@@ -173,7 +173,6 @@ button {
   opacity: 0;
   font: 500 11px/1 var(--mono);
   letter-spacing: .3em;
-  text-transform: uppercase;
   color: var(--acid);
   animation: kickerIn .55s var(--ease-out) .95s forwards;
 }
@@ -1765,6 +1764,21 @@ textarea,
   background: var(--acid);
 }
 
+/* Keep the dotted animation visible *behind* the contact content: only the
+   content wrapper is lifted above the fixed dotted layer, so the acid
+   background still shows the dots while the headings stay solid. */
+.contact > .section-frame {
+  position: relative;
+  z-index: 2;
+}
+
+/* The footer, on the other hand, must fully cover the dotted layer so its
+   semi-transparent labels never reveal the dots through the text. */
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
 .contact-top {
   display: flex;
   align-items: flex-start;
@@ -1778,6 +1792,7 @@ textarea,
   font: 700 clamp(64px, 12vw, 166px)/.9 var(--display);
   letter-spacing: -.008em;
   word-spacing: .02em;
+  color: var(--ink);
 }
 
 .contact-title span {
@@ -1957,6 +1972,17 @@ textarea,
   font-size: 17px;
   line-height: 1.6;
   letter-spacing: .015em;
+}
+
+.footer-idea {
+  margin: 14px 0 0;
+  color: var(--paper);
+  font: 600 18px/1 var(--display);
+  letter-spacing: -.008em;
+}
+
+.footer-idea span {
+  color: var(--acid);
 }
 
 .footer-socials {

@@ -24,6 +24,7 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
   ({ items, className, radius = 600, autoRotateSpeed = 0.02, ...props }, ref) => {
     const [rotation, setRotation] = useState(0);
     const [dragging, setDragging] = useState(false);
+    const pausedRef = useRef(false);
     const rotationRef = useRef(0);
     const scrollRef = useRef(false);
     const scrollBaseRef = useRef(0);
@@ -53,7 +54,9 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
         const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
         const scrollProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0;
         scrollBaseRef.current = scrollProgress * 360;
-        updateRotation(scrollBaseRef.current + manualOffsetRef.current);
+        if (!pausedRef.current) {
+          updateRotation(scrollBaseRef.current + manualOffsetRef.current);
+        }
 
         scrollTimeoutRef.current = window.setTimeout(() => {
           scrollRef.current = false;
@@ -69,12 +72,16 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
 
     useEffect(() => {
       const autoRotate = () => {
+        if (pausedRef.current) {
+          animationFrameRef.current = requestAnimationFrame(autoRotate);
+          return;
+        }
         if (inertiaRef.current !== 0) {
           updateRotation(rotationRef.current + inertiaRef.current);
           syncManualOffset();
           inertiaRef.current *= 0.93;
           if (Math.abs(inertiaRef.current) < 0.03) inertiaRef.current = 0;
-        } else if (!scrollRef.current && !dragStartRef.current.active) {
+        } else if (!pausedRef.current && !scrollRef.current && !dragStartRef.current.active) {
           updateRotation(rotationRef.current + autoRotateSpeed);
           syncManualOffset();
         }
@@ -210,6 +217,12 @@ const CircularGallery = React.forwardRef<HTMLDivElement, CircularGalleryProps>(
                       onDragStart={(event) => event.preventDefault()}
                       onClick={handleCardClick}
                       onPointerDown={(e) => e.stopPropagation()}
+                      onMouseEnter={() => {
+                        pausedRef.current = true;
+                      }}
+                      onMouseLeave={() => {
+                        pausedRef.current = false;
+                      }}
                       className="circular-gallery-link absolute bottom-5 right-5 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-[#b8f230] text-[#20221f] shadow-lg transition-transform duration-300 hover:scale-110"
                     >
                       <ArrowUpRight size={20} />
